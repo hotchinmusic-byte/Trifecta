@@ -73,6 +73,23 @@ namespace Trifecta.Core.Data
             return ap;
         }
 
+        public float GetDemolitionPower()
+        {
+            float total = 0f;
+            total += GetWeaponDemolition(LeftArmWeapon);
+            total += GetWeaponDemolition(RightArmWeapon);
+            total += GetWeaponDemolition(LeftShoulderWeapon);
+            total += GetWeaponDemolition(RightShoulderWeapon);
+            return total;
+        }
+
+        private static float GetWeaponDemolition(MechPartSpec part)
+        {
+            if (part == null) return 0f;
+            float mult = part.DemolitionMultiplier > 0f ? part.DemolitionMultiplier : 1f;
+            return part.DamagePerHit * mult;
+        }
+
         public bool IsOverweight()
         {
             return GetTotalWeightTons() > MaxLoadCapacityTons;
