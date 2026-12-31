@@ -1,0 +1,19 @@
+{
+    "name": "Trifecta.Editor",
+    "rootNamespace": "Trifecta.Editor",
+    "references": [
+        "Trifecta.Core",
+        "Trifecta.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
