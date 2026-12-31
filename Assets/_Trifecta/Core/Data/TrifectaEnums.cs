@@ -104,13 +104,26 @@ namespace Trifecta.Core.Data
 
     public enum ResourceType
     {
+        // Legacy / existing keys kept intact for serialization stability
         ScrapMetal,
         Fuel,
         Food,
         Alloy,
         Electronics,
         FirstWaveTech,
-        Credits
+        Credits,
+
+        // Full 9-resource Trifecta lore expansion (4 tiers each)
+        WaterReserves,
+        Minerals,
+        OrganicMatter,
+        EnergyGeneration,
+        MechanicalParts,
+
+        // Base proximity resupply provisions
+        FoodRations,
+        MedicalSupplies,
+        Ammo
     }
 
     public enum DamageKind

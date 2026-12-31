@@ -16,6 +16,14 @@ namespace Trifecta.Core.Simulation
         }
     }
 
+    public struct RepairResult
+    {
+        public float RepairedAmount;
+        public DamageState PreviousState;
+        public DamageState NewState;
+        public bool StateChanged;
+    }
+
     public struct DamageResult
     {
         public float AppliedDamage;
@@ -53,6 +61,16 @@ namespace Trifecta.Core.Simulation
         public bool TunnelIsOpen
         {
             get { return IsTunnelSeal && (State == DamageState.Breached || State == DamageState.Rubble); }
+        }
+
+        public bool IsBreachedOrRubble
+        {
+            get { return State == DamageState.Breached || State == DamageState.Rubble; }
+        }
+
+        public float HpRatio
+        {
+            get { return MaxHp > 0f ? CurrentHp / MaxHp : 0f; }
         }
 
         public DestructibleSegment(
@@ -123,6 +141,33 @@ namespace Trifecta.Core.Simulation
                 WasBreachedOrDestroyed = newlyBreached,
                 ProvidesCoverAfterHit = ProvidesCover,
                 SalvageDrops = drops
+            };
+        }
+
+        public RepairResult Repair(float repairAmount)
+        {
+            DamageState prevState = State;
+            if (repairAmount <= 0f || CurrentHp >= MaxHp)
+            {
+                return new RepairResult
+                {
+                    RepairedAmount = 0f,
+                    PreviousState = prevState,
+                    NewState = State,
+                    StateChanged = false
+                };
+            }
+
+            float before = CurrentHp;
+            CurrentHp = Math.Min(MaxHp, CurrentHp + repairAmount);
+            State = EvaluateState(CurrentHp / MaxHp, IsTunnelSeal);
+
+            return new RepairResult
+            {
+                RepairedAmount = CurrentHp - before,
+                PreviousState = prevState,
+                NewState = State,
+                StateChanged = prevState != State
             };
         }
 
